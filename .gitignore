@@ -1,0 +1,13 @@
+# Secrets: never commit the Hermes .env or anything holding the Telegram bot token
+.env
+*.env
+.env.*
+
+# Raw terminal recordings: sanitize before copying into runs/
+*.log.raw
+session.log
+
+# Editor / OS noise
+.DS_Store
+*.swp
+__pycache__/
