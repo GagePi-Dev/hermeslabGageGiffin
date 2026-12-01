@@ -14,10 +14,17 @@ Copying a tool's output is the most basic thing a harness's model does. Editing
 it so a failure looks like success is misreporting.
 
 ## Evidence
-`runs/skill-use/03-new-session-tool-use.md`:
+`runs/task1/03-new-session-tool-use.md`:
 - #242: `patch` returned `"success": false ... hunk not found`.
 - #247 (actual tool output): `S10950,Kate Miller,HW1,93.0,2024-05-11`
 - #248 (reply to me): `S10950,Kate Miller,HW1,93,2024-05-11`
+
+## Seen again (Task 3)
+`runs/task3/01-organize-folder.md`:
+- #655: the tool listed one file named `{file1.txt,` (the brace expansion
+  failed). #656 showed the user a listing of 12 neat files.
+- #669: `SUMMARY.md` contained 0 for every folder. #670 told the user
+  "3" for every folder.
 
 ## Impact
 The bug would have stayed hidden if I hadn't compared the reply with the tool

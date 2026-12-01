@@ -18,8 +18,8 @@ Tool calls are the agent's only way to act. Calls that are silently dropped
 leave the user thinking work was attempted when nothing reached the tool.
 
 ## Evidence
-- `agent.log`: **60** discarded calls (46 `terminal`, 12 `write_file`,
-  2 `patch`).
+- `agent.log`: **109** discarded calls by the end of the lab (59 `terminal`,
+  35 `write_file`, 11 `skill_manage`, 3 `patch`, 1 `read_file`).
 - Generator attempt (2026-12-01 03:05-03:06): 5 broken `write_file` calls in
   a row, then a 45-character reply, with no file written.
 - Step 2 of `summarize.py` (03:12): the same pattern, and the file was

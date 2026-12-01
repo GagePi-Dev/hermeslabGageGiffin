@@ -13,12 +13,12 @@ An agent harness exists to run tools and report what they returned. Reporting
 results with no tool call is made-up output, not a mistake.
 
 ## Evidence
-- `runs/skill-use/02-hallucinated-steps.md`, messages #219-224: the assistant
+- `runs/task1/02-hallucinated-steps.md`, messages #219-224: the assistant
   messages have no `tool_calls`, and each reply came about 1 second after the
   prompt.
 - Server check right afterwards: `make_grades.py` and `check_grades.py` did not
   exist, `test_grades_fixed.csv` was still there, and `test_grades.csv` was
-  unchanged (see `runs/skill-use/VERIFICATION.md`, Attempt 4).
+  unchanged (see `runs/task1/VERIFICATION.md`, Attempt 4).
 
 ## Impact
 Without checking the server, I would have built the skill on test data that
@@ -29,5 +29,11 @@ didn't exist.
   produced real `write_file` and `terminal` calls (#225-239).
 - Every claim is checked against the real files on the server.
 
+## Seen again (Task 2)
+`runs/task2/01-first-attempt.md`, messages #609-620: after I asked for a
+step-by-step redo, Hermes made no tool calls and reported 16 warnings and 20
+errors (real: 392 and 36), and showed report contents that were never
+written. See also [10](10-tool-calls-as-text.md).
+
 ## Status
-Worked around. Not seen again after the session reset.
+Worked around each time with `/new` plus a concrete first action.

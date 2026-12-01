@@ -20,8 +20,8 @@ Output plus prompt can never fit in the window. That's a configuration
 mistake, not a model limit.
 
 ## Evidence
-- `agent.log`: **128** of these errors from 2026-11-30 18:03 to
-  2026-12-01 03:14 UTC.
+- `agent.log`: **440** of these errors by the end of the lab
+  (2026-11-30 18:03 to 2026-12-01 22:23 UTC).
 - `config.yaml` (read-only): `model.context_length: 65536`, no max-tokens
   setting.
 

@@ -8,7 +8,7 @@ failure), Telegram showed only a very short message that looked like a
 truncated reply. The actual cause appeared only in server logs.
 
 ## Evidence
-- `agent.log`: **13** `response ready` lines with replies of 62 characters or
+- `agent.log`: **35** `response ready` lines with replies of 62 characters or
   fewer (mostly exactly 45 or 62 characters), each after 1-4 API calls and up
   to 241 seconds.
 - These notices are not saved in the conversation history (`state.db`), so

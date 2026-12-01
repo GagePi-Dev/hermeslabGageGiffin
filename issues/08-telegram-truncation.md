@@ -7,7 +7,7 @@ Hermes's longer replies arrived cut off in Telegram, so I couldn't read
 the result. It kept happening until I told the agent to keep messages short.
 
 ## Evidence
-`runs/skill-use/01-test-data.md`:
+`runs/task1/01-first-attempts.md`:
 - #187 "your response was truncated so i cant read it can you try again"
 - #188 "Response truncated due to output length limit again"
 - #189 "you need to shorten the telegram messages or send in mutliple messages"
