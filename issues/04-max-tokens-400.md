@@ -34,4 +34,4 @@ None from the student side: the config is shared, and I didn't change it.
 Short prompts and short sessions reduce how often it ends a turn.
 
 ## Status
-**Open**. To report to the instructor (update this when done).
+**Reported** to the instructor on 2026-12-01, with `errors.log` attached. It's a shared server setting, so the fix is on the course side.

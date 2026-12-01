@@ -12,7 +12,7 @@ Log counts were taken from `/opt/data/logs/agent.log` at the end of the lab,
 | [01](01-fabricated-tool-results.md) | Replies claim commands ran when no tool was called | Model | 3 replies (task 1), plus a 2-session episode (task 2) | Worked around (`/new`, verify on server) |
 | [02](02-altered-tool-output.md) | "Raw output" edited before being shown to the user | Model | 1 confirmed | Worked around (verify on server) |
 | [03](03-ungrounded-claims.md) | Results reported without being checked against the file | Model | 2 answer keys, both wrong | Worked around (verify on server) |
-| [04](04-max-tokens-400.md) | Every first API call fails: output tokens = whole context window | Server config | 440 HTTP 400 errors | **Open**, to report to instructor |
+| [04](04-max-tokens-400.md) | Every first API call fails: output tokens = whole context window | Server config | 440 HTTP 400 errors | Reported to instructor (2026-12-01) |
 | [05](05-malformed-tool-calls.md) | Tool-call JSON broken and discarded by the harness | Model + harness | 109 tool calls | Partly worked around |
 | [06](06-context-compression.md) | Context overflow and compression failures | Harness | 25 compression failures, 14 overflows | Worked around (`/new` often) |
 | [07](07-silent-failures.md) | Failed turns end with a short notice and no error detail | Harness | 35 replies of 62 chars or fewer | Worked around (read server logs) |
