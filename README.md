@@ -10,8 +10,8 @@ For this lab I ran my own Hermes agent in a container on the course server,
 talked to it over Telegram, and tried to use it for three multi-step
 automation tasks and one reusable skill. The agent runs on
 `hermes-3-llama-3.1-8b`, a small 8-billion-parameter model, and most of
-what I learned came from its failures. My instructor asked me to do my best
-and to document the problems honestly, so this repo has two parts: the
+what I learned came from its failures. I ended up being unable to complete portions 
+of this assignment due to issues with Hermes, so this repo has two parts: the
 evidence of what Hermes actually did, and an issues log of the defects I hit.
 
 Everything in `runs/` comes from Hermes's own message database
@@ -124,11 +124,10 @@ Hermes often reported success it hadn't achieved (issues 01, 02, 03, 11).
 What I changed along the way:
 
 1. **One step per message.** Multi-part prompts made it batch tool calls
-   blindly or drop requirements.
+   blindly or drop requirements. It also often ran out of context for parts.
 2. **`/new` early and often.** Long sessions overflowed the context, and a
    session full of fake tool calls kept producing more. A fresh session
-   with one concrete first instruction ("Use the terminal tool to count...")
-   fixed that every time.
+   was already required. 
 3. **No double quotes and small payloads.** Large tool calls (whole files,
    scripts) were often thrown away as broken JSON.
 4. **Name the file and the skill in every prompt.** After `/new` it had no
@@ -146,33 +145,29 @@ harness runs them and returns the results.
 
 ### Similarities
 
-- **The loop and tools** are almost the same: terminal, read/write/patch
-  file, search. Hermes's `patch` even uses the same "find this exact text"
-  approach as Claude Code's Edit, and failed the same way when the text
-  wasn't unique.
-- **Permissions.** Both stop before risky actions. Hermes's security scanner
-  flagged "mass file deletion" and "recursive delete" and asked me to approve
-  them with Telegram buttons (12 approvals in the log). It also blocked writes
-  to protected built-in skills.
-- **Skills** use the same `SKILL.md` format with YAML frontmatter, and
-  Hermes's `skill_manage` checks that format before saving.
+- **Basic Functionality** Both still had similar functions of reading and 
+  writing data to make progress. Both have a terminal (although I didn't use 
+  the Hermes terminal much) and both function by the agent calling and using 
+  these kinds of tools.
+- **Permissions.** Both stop before risky actions and ask for permission. Hermes
+  ran scanners to understand what identifies as a risk and waits for user 
+  permission. A great security tool. 
+- **Skills** use the same `SKILL.md` format with YAML format. 
 
 ### Differences
 
-- **The model.** Claude Code runs a frontier model; this Hermes ran an 8B
-  model. Most of my issues were model failures (made-up tool results,
-  edited output, hard-coded answers) that the harness couldn't catch.
+- **The model.** Claude Code runs a frontier model with a MUCH larger context. This 
+  Hermes ran an 8B model with limited context and resources. This led to a lot
+  of issues where the model couldn't work efficiently, constantly ran out of 
+  context in tasks, and couldn't correctly identify tools or actions. Overall,
+  Claude is much easier to use and is would have removed a lot of frustrations 
+  I had. 
 - **Persistence.** Hermes keeps everything on the server: sessions,
-  skills, files, logs. That made it easy to audit afterwards. But after `/new`
-  it remembered nothing about the conversation, and its memory folder stayed
-  empty, so "persistent memory" didn't help day to day.
-- **Telegram as the interface.** It's convenient from a phone, but I couldn't
-  see tool calls, long replies were cut off, and failed turns showed up as
-  short notices. I could only tell a real result from a made-up one by
-  checking the server.
-- **A server I don't control.** The config sets the context window but no
-  output limit, so every first API call failed with HTTP 400 (440 times).
-  I couldn't fix that; I could only report it.
+  skills, files, logs. Great for privacy. 
+- **Telegram as the interface.** Telegram was an interesting interface for Hermes.
+  If functioned, but I felt I didn't get the same level of information I got 
+  from Claude Code. It also is limiting in understanding what it is actively
+  doing. Great on a phone. 
 
 ## Final Project Connection
 
@@ -183,20 +178,13 @@ user's token and exposes `list_assets`, `get_exposure`, `get_changes`,
 `check_asset`). The outline said I would confirm or revise this against an
 Agent Skill in this lab.
 
-**I'm keeping the MCP server**, for reasons this lab showed directly:
+**I'm keeping the MCP server**, for reasons this lab showed:
 
 1. **A skill depends on the model to turn instructions into correct
    commands; an MCP tool doesn't.** `grades-check` got right exactly the checks
    that had tested commands, and got wrong every check the model had to work
    out itself. An MCP tool is tested code, so the model only chooses which
-   tool to call and with what arguments.
-2. **Small tool calls succeeded; large ones failed.** Calls like
-   `get_changes(asset_id=3)` are as small as tool calls get.
-3. **Permissions belong in code, not the prompt.** Hermes edited the wrong
-   skill and ran `rm` on wrong paths; only harness guardrails prevented
-   damage. My MCP design limits each tool to the user's own data through
-   the API token, and 4 of the 5 tools are read-only. For a security tool,
-   that matters.
+   tool to call and with what arguments. Much more reliable. 
 
 To be fair: Claude Code's model would handle a skill far better than an 8B
 model, so part of this comparison is about the model. But tested tools work
