@@ -1,7 +1,11 @@
-# Skill prep 03: new session, real tool use, buggy generator
+# Task 1, part 3: /new brings back real tool use; buggy generator, edited output
 
-Exported from Hermes `state.db` (session `20261201_025039_2ecccca2`, messages 225-249).
+Exported from Hermes `state.db`, messages 225-249. A new session header marks each `/new` (fresh context).
 Exact text as stored by Hermes; long tool output is truncated.
+
+---
+
+### Session `20261201_025039_2ecccca2`
 
 ## User (#225, 2026-11-30 20:50)
 

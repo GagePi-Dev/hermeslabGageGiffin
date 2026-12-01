@@ -1,7 +1,11 @@
-# Skill prep 04: full rewrite request, spec ignored, context failure
+# Task 1, part 4: full rewrite ignores spec; context failure
 
-Exported from Hermes `state.db` (session `20261201_025757_ff9d7b9a`, messages 250-263).
+Exported from Hermes `state.db`, messages 250-263. A new session header marks each `/new` (fresh context).
 Exact text as stored by Hermes; long tool output is truncated.
+
+---
+
+### Session `20261201_025757_ff9d7b9a`
 
 ## User (#250, 2026-11-30 20:58)
 

@@ -1,7 +1,11 @@
-# Skill prep 01: generating test data (test_grades.csv)
+# Task 1, part 1: generating test data (Faker data, wrong answer key, truncated replies)
 
-Exported from Hermes `state.db` (session `20261130_180310_02266cf3`, messages 142-208).
+Exported from Hermes `state.db`, messages 142-208. A new session header marks each `/new` (fresh context).
 Exact text as stored by Hermes; long tool output is truncated.
+
+---
+
+### Session `20261130_180310_02266cf3`
 
 ## User (#142, 2026-11-30 19:52)
 

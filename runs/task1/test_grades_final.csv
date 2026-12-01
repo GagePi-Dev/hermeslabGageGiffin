@@ -1,0 +1,14 @@
+student_id,name,assignment,score,submitted_date
+S1001,Alice Smith,HW1,85,2023-09-01
+S1002,bob jones,HW2,70,2023-09-02
+S1003,Charlie Brown,Quiz1,,2023-09-03
+S1004,Diana Ross,Midterm,95,2023-09-04
+S1005,Eric Clapton,HW1,60,2023-09-05
+S1006,Fred Astaire,HW2,80,2023-09-06
+S1007,GARY COOPER,Quiz1,105,2023-09-07
+S1008,Helen Keller,Midterm,75,2023-09-08
+S1009,Ian Somerhalder,HW1,80,2023-09-09
+S1010,Julia Roberts,HW2,,09/10/2023
+S1011,Kyle MacLachlan,Quiz1,85,2023-09-11
+S1012,Lisa Marie,HW1,90,2023-09-12
+S1001,Alice Smith,HW1,85,2023-09-01

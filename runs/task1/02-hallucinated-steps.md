@@ -1,7 +1,11 @@
-# Skill prep 02: failed correction and hallucinated tool use
+# Task 1, part 2: failed correction and made-up tool results
 
-Exported from Hermes `state.db` (session `20261130_180310_02266cf3`, messages 209-224).
+Exported from Hermes `state.db`, messages 209-224. A new session header marks each `/new` (fresh context).
 Exact text as stored by Hermes; long tool output is truncated.
+
+---
+
+### Session `20261130_180310_02266cf3`
 
 ## User (#209, 2026-11-30 20:45)
 

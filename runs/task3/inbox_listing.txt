@@ -1,0 +1,17 @@
+/opt/data/work/inbox
+/opt/data/work/inbox/SUMMARY.md
+/opt/data/work/inbox/csv
+/opt/data/work/inbox/log
+/opt/data/work/inbox/md
+/opt/data/work/inbox/txt
+/opt/data/work/inbox/{file1.txt,
+
+total 28
+drwxr-xr-x 6 hermes hermes 4096 Dec  1 22:21 .
+drwxr-xr-x 4 hermes hermes 4096 Dec  1 22:20 ..
+-rw-r--r-- 1 hermes hermes   86 Dec  1 22:21 SUMMARY.md
+drwxr-xr-x 2 hermes hermes 4096 Dec  1 22:21 csv
+drwxr-xr-x 2 hermes hermes 4096 Dec  1 22:21 log
+drwxr-xr-x 2 hermes hermes 4096 Dec  1 22:21 md
+drwxr-xr-x 2 hermes hermes 4096 Dec  1 22:21 txt
+-rw-r--r-- 1 hermes hermes    0 Dec  1 22:20 {file1.txt,

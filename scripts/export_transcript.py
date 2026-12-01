@@ -75,11 +75,17 @@ def export(db_path, out_path, start, end, title, max_output):
         raise SystemExit("No messages in that range.")
 
     lines = [f"# {title}", "",
-             f"Exported from Hermes `state.db` (session `{rows[0][1]}`, "
-             f"messages {rows[0][0]}-{rows[-1][0]}).",
+             f"Exported from Hermes `state.db`, messages {rows[0][0]}-{rows[-1][0]}. "
+             "A new session header marks each `/new` (fresh context).",
              "Exact text as stored by Hermes; long tool output is truncated.", ""]
 
-    for msg_id, _sid, role, content, tool_calls, tool_name, ts in rows:
+    current_session = None
+    for msg_id, sid, role, content, tool_calls, tool_name, ts in rows:
+        if role == "session_meta":
+            continue
+        if sid != current_session:
+            current_session = sid
+            lines += ["---", "", f"### Session `{sid}`", ""]
         when = datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M") if ts else ""
         content = redact(content)
         if role == "user":

@@ -5,7 +5,7 @@ files on the server (read-only SSH, files copied down and checked locally)
 instead of trusting the reply. This log records what Hermes claimed and what
 was actually on the server.
 
-## Attempt 1: first prompt (`01-test-data.md`, messages 142-181)
+## Attempt 1: first prompt (`01-first-attempts.md`, messages 142-181)
 - **Claimed:** created 50 rows with the 5 planted problems.
 - **Actual:** after several failures (`pandas` and `faker` missing, venv not
   activated) the file was written, but assignments were random Faker words
@@ -14,7 +14,7 @@ was actually on the server.
 - **My correction:** realistic assignments, plain names, S1001-style IDs, and
   an answer key table.
 
-## Attempt 2: first correction (`01-test-data.md`, messages 182-208)
+## Attempt 2: first correction (`01-first-attempts.md`, messages 182-208)
 - **Claimed:** regenerated with all problems; gave an answer key table.
 - **Actual:** it wrote a *new* file (`test_grades_fixed.csv`) instead of
   overwriting. The file had 56 rows, not 50, with no exact duplicate row, no
