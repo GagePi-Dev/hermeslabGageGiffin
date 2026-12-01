@@ -10,7 +10,7 @@ For this lab I ran my own Hermes agent in a container on the course server,
 talked to it over Telegram, and tried to use it for three multi-step
 automation tasks and one reusable skill. The agent runs on
 `hermes-3-llama-3.1-8b`, a small 8-billion-parameter model, and most of
-what I learned came from its failures. I ended up being unable to complete portions 
+what I learned came from its failures. I ended up being unable to complete portions
 of this assignment due to issues with Hermes, so this repo has two parts: the
 evidence of what Hermes actually did, and an issues log of the defects I hit.
 
@@ -124,10 +124,11 @@ Hermes often reported success it hadn't achieved (issues 01, 02, 03, 11).
 What I changed along the way:
 
 1. **One step per message.** Multi-part prompts made it batch tool calls
-   blindly or drop requirements. It also often ran out of context for parts.
+   blindly or drop requirements, and it often ran out of context partway
+   through.
 2. **`/new` early and often.** Long sessions overflowed the context, and a
-   session full of fake tool calls kept producing more. A fresh session
-   was already required. 
+   session full of fake tool calls kept producing more. Often a fresh
+   session was the only thing that fixed it.
 3. **No double quotes and small payloads.** Large tool calls (whole files,
    scripts) were often thrown away as broken JSON.
 4. **Name the file and the skill in every prompt.** After `/new` it had no
@@ -141,33 +142,51 @@ What I changed along the way:
 ## Hermes vs. Claude Code
 
 Both are harnesses around a model: the model proposes tool calls, the
-harness runs them and returns the results.
+harness runs them and returns the results. The harness side felt very
+similar. What the model could do, and where the agent lives, felt very
+different.
 
 ### Similarities
 
-- **Basic Functionality** Both still had similar functions of reading and 
-  writing data to make progress. Both have a terminal (although I didn't use 
-  the Hermes terminal much) and both function by the agent calling and using 
-  these kinds of tools.
-- **Permissions.** Both stop before risky actions and ask for permission. Hermes
-  ran scanners to understand what identifies as a risk and waits for user 
-  permission. A great security tool. 
-- **Skills** use the same `SKILL.md` format with YAML format. 
+- **The same basic loop and tools.** Both work by having the agent call tools
+  to read and write files and run terminal commands, then react to the
+  results. Hermes even edits files the same way Claude Code does (find an
+  exact piece of text and replace it), and it failed the same way when that
+  text wasn't unique. I mostly used Hermes through Telegram rather than its
+  terminal interface.
+- **Permissions.** Both stop before risky actions and ask first. Hermes runs a
+  security scanner on commands: it flagged "mass file deletion" and
+  "recursive delete" and waited for me to approve with a Telegram button
+  (12 approvals in the log). It also refused to write to protected built-in
+  skills. That's a great security feature, and it prevented real damage when
+  Hermes picked the wrong skill to edit.
+- **Skills.** Both use the same `SKILL.md` format: YAML frontmatter with a
+  name and a description, then the instructions. Hermes's `skill_manage`
+  tool even refuses to save a skill whose frontmatter is broken.
 
 ### Differences
 
-- **The model.** Claude Code runs a frontier model with a MUCH larger context. This 
-  Hermes ran an 8B model with limited context and resources. This led to a lot
-  of issues where the model couldn't work efficiently, constantly ran out of 
-  context in tasks, and couldn't correctly identify tools or actions. Overall,
-  Claude is much easier to use and is would have removed a lot of frustrations 
-  I had. 
-- **Persistence.** Hermes keeps everything on the server: sessions,
-  skills, files, logs. Great for privacy. 
-- **Telegram as the interface.** Telegram was an interesting interface for Hermes.
-  If functioned, but I felt I didn't get the same level of information I got 
-  from Claude Code. It also is limiting in understanding what it is actively
-  doing. Great on a phone. 
+- **The model and its context.** Claude Code runs a frontier model with a much
+  larger context window. This Hermes ran an 8B model with a 64k window and
+  limited resources. Most of my problems came from that: it ran out of
+  context within a few turns, broke large tool calls, wrote tool calls as
+  text instead of running them, and reported results it never got. Claude
+  Code would have avoided most of the frustration I had.
+- **Persistent state.** Hermes keeps everything on its server (sessions,
+  skills, files, logs), and it all survives between conversations. That made
+  auditing easy: every transcript in this repo came from its database. But
+  continuity was weak. After `/new` it remembered nothing about what we
+  were doing, and its memory folder stayed empty for the whole lab.
+- **Telegram as the interface.** Being able to talk to an agent from my phone
+  is great. But compared to Claude Code I got much less information: I
+  couldn't see which tools it ran or what they returned, long replies were
+  cut off, and failed turns showed up as short notices with no error. The
+  only way to know what it was really doing was to check the server.
+- **A server I don't control.** Hermes runs on the course server, with a
+  shared model and a config I can't change. That config made every first
+  model call fail (HTTP 400, 440 times), and all I could do was report it.
+  Claude Code runs on my own machine and I control its settings; the
+  trade-off is that Hermes keeps running even when my laptop is off.
 
 ## Final Project Connection
 
@@ -184,7 +203,7 @@ Agent Skill in this lab.
    commands; an MCP tool doesn't.** `grades-check` got right exactly the checks
    that had tested commands, and got wrong every check the model had to work
    out itself. An MCP tool is tested code, so the model only chooses which
-   tool to call and with what arguments. Much more reliable. 
+   tool to call and with what arguments. That's much more reliable.
 
 To be fair: Claude Code's model would handle a skill far better than an 8B
 model, so part of this comparison is about the model. But tested tools work
@@ -217,7 +236,11 @@ this repo before committing.
   by Claude Code and only saved and run by Hermes. After I noticed this, all
   prompts were plain-language goals;
 - drafted the issues log, `skill/README.md` and this README from the
-  evidence, which I then reviewed and edited.
+  evidence, which I then reviewed and edited;
+- did a final edit pass of this README after my own edits: rewrote most of
+  the Hermes vs. Claude Code comparison from my notes and the evidence, and
+  fixed wording and typos elsewhere. I reviewed the result before
+  committing.
 
 Two mistakes on the Claude Code side, for transparency: it once created and
 deleted a temporary file in the container's `/tmp`, and once queried
